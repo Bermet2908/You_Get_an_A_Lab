@@ -34,3 +34,38 @@ Benchmarking is provided with Catch2. You can write benchmarking assertions alon
 [catch2]: https://github.com/catchorg/Catch2
 [cmake]: https://cmake.org/
 [more-than-equations]: https://morethanequations.com/Computer-Science/Labs/You-Get-an-A
+
+---
+
+## How to Use the Gradebook
+
+The Gradebook lets you:
+
+- Add students (first name, last name, and student ID)
+- Add assignments (name and total points possible)
+- Enter a grade for a student by full name
+- Print a report showing all students and their grades
+
+### Example Usage (from `main.cpp`)
+```cpp
+#include "Gradebook.h"
+#include <iostream>
+
+int main() {
+    Gradebook gradebook;
+
+    // Add students
+    gradebook.add_student("Bob", "Bobberson", "ABC123");
+    gradebook.add_student("Jess", "Jesserson", "HIJ789");
+
+    // Add assignments
+    gradebook.add_assignment("Quiz 1", 100);
+    gradebook.add_assignment("Lab 1", 50);
+
+    // Enter grades
+    gradebook.enter_grade("Bob Bobberson", "Quiz 1", 85);
+    gradebook.enter_grade("Jess Jesserson", "Lab 1", 49);
+
+    // Print the report
+    std::cout << gradebook.report();
+}
